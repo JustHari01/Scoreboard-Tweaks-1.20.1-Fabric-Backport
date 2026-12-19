@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "scoreboardtweaks",
+  "version": "${version}",
+  "name": "Scoreboard Tweaks (UNOFFICIAL)",
+  "description": "Client-side customization for the Minecraft scoreboard sidebar.",
+  "authors": [
+    "Microcontrollers"
+  ],
+  "contributors": [
+    "Nekitbrother"
+  ],
+  "contact": {
+    "sources": "https://github.com/JustHari01/Scoreboard-Tweaks-1.20.1-Fabric-Backport",
+    "issues": "https://github.com/JustHari01/Scoreboard-Tweaks-1.20.1-Fabric-Backport/issues",
+    "homepage": "https://modrinth.com/mod/scoreboardtweaks"
+  },
+  "license": "LGPL-3.0-only",
+  "icon": "assets/scoreboardtweaks/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "dev.microcontrollers.scoreboardtweaks.ScoreboardTweaks"
+    ],
+    "modmenu": [
+      "dev.microcontrollers.scoreboardtweaks.config.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "scoreboardtweaks.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "yet_another_config_lib_v3": ">=3.4.2",
+    "fabric-api": "*"
+  }
+}

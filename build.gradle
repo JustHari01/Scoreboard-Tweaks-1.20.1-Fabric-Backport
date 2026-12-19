@@ -1,0 +1,17 @@
+plugins { id 'fabric-loom' version '1.10.5' }
+version = '1.2.6-unofficial.1'
+group = 'io.github.justhari01'
+base { archivesName = 'scoreboardtweaks-fabric' }
+repositories { mavenCentral(); maven { url 'https://maven.isxander.dev/releases' }; maven { url 'https://maven.terraformersmc.com/releases' } }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.6+1.20.1'
+    modImplementation 'dev.isxander:yet-another-config-lib:3.4.2+1.20.1-fabric'
+    modCompileOnly 'com.terraformersmc:modmenu:7.2.2'
+}
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17; withSourcesJar() }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }
+jar { from('LICENSE'); from('COPYING-GPL-3.0.txt') }
